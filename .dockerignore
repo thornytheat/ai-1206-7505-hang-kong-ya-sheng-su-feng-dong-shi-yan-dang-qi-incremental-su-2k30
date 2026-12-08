@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.git/
+.env
+*.sqlite
+*.sqlite3
+*.db
+dist/
+build/
+*.egg-info/
+logs/
+test-artifacts/

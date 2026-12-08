@@ -1,0 +1,63 @@
+{
+  "search_queries": [
+    {
+      "query_id": "Q-SUB-01",
+      "mach_target": 0.70,
+      "reynolds_min": 8.0,
+      "test_section": "2.4m-closed",
+      "sting_mount": "rear-sting",
+      "acoustic_tags": ["high-re", "anechoic-liner", "low-noise"],
+      "window_start_utc": "2026-05-10T08:00:00Z",
+      "window_end_utc": "2026-05-10T16:00:00Z",
+      "top_k": 5
+    },
+    {
+      "query_id": "Q-OOD-SUPERSONIC",
+      "mach_target": 1.32,
+      "reynolds_min": 14.0,
+      "test_section": "2.4m-closed",
+      "sting_mount": "rear-sting",
+      "acoustic_tags": ["schlieren"],
+      "window_start_utc": "2026-05-10T08:00:00Z",
+      "window_end_utc": "2026-05-10T16:00:00Z",
+      "top_k": 5
+    }
+  ],
+  "offline_eval_cases": [
+    {
+      "query_id": "EV-01",
+      "predicted_slot_ids": ["WT-24C-002", "WT-18S-007", "WT-24C-008"],
+      "relevant_slot_ids": ["WT-24C-002", "WT-18S-007"],
+      "relevance_grades": {"WT-24C-002": 2.0, "WT-18S-007": 1.0},
+      "bucket_name": "high-subsonic"
+    },
+    {
+      "query_id": "EV-02",
+      "predicted_slot_ids": ["WT-30L-005", "WT-30L-006", "WT-24C-001"],
+      "relevant_slot_ids": ["WT-30L-006"],
+      "relevance_grades": {"WT-30L-006": 2.0},
+      "bucket_name": "low-subsonic"
+    },
+    {
+      "query_id": "EV-EMPTY-REL",
+      "predicted_slot_ids": ["WT-24C-001", "WT-24C-008"],
+      "relevant_slot_ids": [],
+      "relevance_grades": {},
+      "bucket_name": "unlabeled"
+    },
+    {
+      "query_id": "EV-EMPTY-PRED",
+      "predicted_slot_ids": [],
+      "relevant_slot_ids": ["WT-18S-004"],
+      "relevance_grades": {"WT-18S-004": 1.0},
+      "bucket_name": "high-subsonic"
+    },
+    {
+      "query_id": "EV-ALL-NEG",
+      "predicted_slot_ids": ["WT-24C-001", "WT-30L-005"],
+      "relevant_slot_ids": [],
+      "relevance_grades": {},
+      "bucket_name": "all-negative-aborted"
+    }
+  ]
+}

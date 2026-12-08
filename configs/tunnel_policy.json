@@ -1,0 +1,32 @@
+{
+  "code_version": "wind-tunnel-index/1.0.0",
+  "subsonic_mach_range": [0.15, 0.85],
+  "reynolds_million_range": [0.5, 18.0],
+  "dynamic_pressure_kpa_range": [1.5, 85.0],
+  "turbulence_pct_range": [0.02, 4.5],
+  "valid_test_sections": [
+    "2.4m-closed",
+    "1.8m-slotted",
+    "3.0m-low-turb"
+  ],
+  "valid_sting_mounts": [
+    "rear-sting",
+    "belly-strut",
+    "half-model-wall",
+    "wire-suspension"
+  ],
+  "mach_bands": [
+    {"name": "low-subsonic", "min": 0.15, "max": 0.40},
+    {"name": "mid-subsonic", "min": 0.40, "max": 0.65},
+    {"name": "high-subsonic", "min": 0.65, "max": 0.85}
+  ],
+  "mach_bucket_step": 0.05,
+  "rrf_k": 60,
+  "mach_weight": 1.0,
+  "acoustic_weight": 1.0,
+  "ips_decay": 0.85,
+  "ips_min_propensity": 0.20,
+  "temperature": 1.35,
+  "energy_threshold": -1.20,
+  "max_batch_pad_width": 8
+}

@@ -1,0 +1,46 @@
+{
+  "abort_orders": [
+    {
+      "abort_id": "ABT-BAL101-01",
+      "balance_id": "BAL-6C-101",
+      "severity": "OVERLOAD_ABORT",
+      "reason": "Axial strain-gauge bridge B2 overload alarm during calibration check",
+      "revoke_start_utc": "2026-05-10T08:00:00Z",
+      "revoke_end_utc": "2026-05-10T10:00:00Z",
+      "issued_utc": "2026-05-10T07:50:00Z",
+      "target_epoch": "epoch-2026-05-10-002-abort",
+      "rollback_to_epoch": "epoch-2026-05-10-001"
+    },
+    {
+      "abort_id": "ABT-BAL204-02",
+      "balance_id": "BAL-6C-204",
+      "severity": "CALIBRATION_DRIFT",
+      "reason": "Yaw moment channel zero-drift exceeding 0.25% FS",
+      "revoke_start_utc": "2026-05-10T10:00:00Z",
+      "revoke_end_utc": "2026-05-10T12:00:00Z",
+      "issued_utc": "2026-05-10T09:40:00Z",
+      "target_epoch": "epoch-2026-05-10-003-abort",
+      "rollback_to_epoch": "epoch-2026-05-10-001"
+    }
+  ],
+  "boundary_probe_windows": [
+    {
+      "slot_id": "WT-24C-001",
+      "start_utc": "2026-05-10T06:00:00Z",
+      "end_utc": "2026-05-10T08:00:00Z",
+      "expected_revoked_by_abt_01": false
+    },
+    {
+      "slot_id": "WT-24C-002",
+      "start_utc": "2026-05-10T08:00:00Z",
+      "end_utc": "2026-05-10T10:00:00Z",
+      "expected_revoked_by_abt_01": true
+    },
+    {
+      "slot_id": "WT-24C-003",
+      "start_utc": "2026-05-10T10:00:00Z",
+      "end_utc": "2026-05-10T12:00:00Z",
+      "expected_revoked_by_abt_01": false
+    }
+  ]
+}
