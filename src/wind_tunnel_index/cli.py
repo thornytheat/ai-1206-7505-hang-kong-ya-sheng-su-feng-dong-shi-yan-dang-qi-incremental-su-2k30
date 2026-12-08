@@ -38,6 +38,16 @@ def _build_parser() -> argparse.ArgumentParser:
     p_deg = sub.add_parser("degraded", help="Run degraded-path demo (dirty stream, stale epoch, unwritable fallback)")
     p_deg.add_argument("--blocker-file", default="", help="Optional regular file path acting as unwritable parent")
 
+    p_late = sub.add_parser(
+        "late-fault",
+        help="Late balance fault adjudication demo: recover swapped windows, keep continuing isolations",
+    )
+    p_late.add_argument(
+        "--sample-file",
+        default="",
+        help="Optional JSON scenario file (default: sample_data/balance_late_fault_adjudication.json)",
+    )
+
     p_search = sub.add_parser("search", help="Search blowdown slots by Mach band and acoustic tags")
     p_search.add_argument("--mach", type=float, required=True, help="Target Mach number")
     p_search.add_argument("--reynolds-min", type=float, default=0.0, help="Minimum Reynolds number (million)")
@@ -99,6 +109,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         output: dict[str, Any]
         if args.command == "demo":
             output = pipeline.run_demo(export_path=args.export_json or None)
+        elif args.command == "late-fault":
+            output = pipeline.run_late_fault_demo(
+                sample_path=args.sample_file or None
+            )
         elif args.command == "search":
             pipeline.bootstrap_from_seed()
             tags = [t.strip() for t in args.tags.split(",") if t.strip()]

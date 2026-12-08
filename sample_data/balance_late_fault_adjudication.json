@@ -1,0 +1,123 @@
+{
+  "scenario_id": "LF-2026-05-10-balance-swap",
+  "description": "Late-arriving BAL-6C-101 fault after an overload withdrawal. One neighbor window still runs the faulty balance and must stay isolated; one window has already been re-equipped with healthy BAL-6C-999 and must recover; a second balance fault keeps its own windows isolated.",
+  "initial_abort": {
+    "abort_id": "ABT-LF-INIT-101",
+    "balance_id": "BAL-6C-101",
+    "severity": "OVERLOAD_ABORT",
+    "reason": "Axial bridge B2 overload during the 11:00-13:00 blowdown block",
+    "revoke_start_utc": "2026-05-10T11:00:00Z",
+    "revoke_end_utc": "2026-05-10T13:00:00Z",
+    "issued_utc": "2026-05-10T10:50:00Z",
+    "target_epoch": "epoch-lf-init-abort",
+    "rollback_to_epoch": "epoch-lf-clean"
+  },
+  "other_fault_abort": {
+    "abort_id": "ABT-LF-204",
+    "balance_id": "BAL-6C-204",
+    "severity": "CALIBRATION_DRIFT",
+    "reason": "Yaw channel zero drift on BAL-6C-204",
+    "revoke_start_utc": "2026-05-10T10:00:00Z",
+    "revoke_end_utc": "2026-05-10T12:00:00Z",
+    "issued_utc": "2026-05-10T09:40:00Z",
+    "target_epoch": "epoch-lf-204-abort"
+  },
+  "late_fault": {
+    "abort_id": "ABT-LF-LATE-101",
+    "balance_id": "BAL-6C-101",
+    "severity": "OVERLOAD_ABORT",
+    "reason": "Late fault record: overload log from BAL-6C-101 block 10:30-12:30 arrived after rollback planning",
+    "revoke_start_utc": "2026-05-10T10:30:00Z",
+    "revoke_end_utc": "2026-05-10T12:30:00Z",
+    "issued_utc": "2026-05-10T12:35:00Z",
+    "arrived_utc": "2026-05-10T15:10:00Z",
+    "record_kind": "LATE_FAULT_RECORD",
+    "late_arrival": true
+  },
+  "prior_slots": [
+    {
+      "slot_id": "LF-NEIGH-01",
+      "tunnel_unit": "FL-24-SUB",
+      "balance_id": "BAL-6C-101",
+      "start_utc": "2026-05-10T11:00:00Z",
+      "end_utc": "2026-05-10T13:00:00Z"
+    },
+    {
+      "slot_id": "LF-SWAP-02",
+      "tunnel_unit": "FL-24-SUB",
+      "balance_id": "BAL-6C-101",
+      "start_utc": "2026-05-10T11:30:00Z",
+      "end_utc": "2026-05-10T12:30:00Z"
+    },
+    {
+      "slot_id": "LF-BOUND-03",
+      "tunnel_unit": "FL-24-SUB",
+      "balance_id": "BAL-6C-101",
+      "start_utc": "2026-05-10T13:00:00Z",
+      "end_utc": "2026-05-10T14:00:00Z"
+    },
+    {
+      "slot_id": "LF-OTHER-04",
+      "tunnel_unit": "FL-18-SLT",
+      "balance_id": "BAL-6C-204",
+      "start_utc": "2026-05-10T10:30:00Z",
+      "end_utc": "2026-05-10T11:30:00Z"
+    },
+    {
+      "slot_id": "LF-OTHER-05",
+      "tunnel_unit": "FL-18-SLT",
+      "balance_id": "BAL-6C-204",
+      "start_utc": "2026-05-10T13:00:00Z",
+      "end_utc": "2026-05-10T15:00:00Z"
+    }
+  ],
+  "current_slots": [
+    {
+      "slot_id": "LF-NEIGH-01",
+      "tunnel_unit": "FL-24-SUB",
+      "balance_id": "BAL-6C-101",
+      "start_utc": "2026-05-10T11:00:00Z",
+      "end_utc": "2026-05-10T13:00:00Z",
+      "note": "Adjacent window still wired to the faulty balance"
+    },
+    {
+      "slot_id": "LF-SWAP-02",
+      "tunnel_unit": "FL-24-SUB",
+      "balance_id": "BAL-6C-999",
+      "start_utc": "2026-05-10T11:30:00Z",
+      "end_utc": "2026-05-10T12:30:00Z",
+      "note": "Balance replaced with healthy BAL-6C-999 before the late record arrived"
+    },
+    {
+      "slot_id": "LF-BOUND-03",
+      "tunnel_unit": "FL-24-SUB",
+      "balance_id": "BAL-6C-101",
+      "start_utc": "2026-05-10T13:00:00Z",
+      "end_utc": "2026-05-10T14:00:00Z",
+      "note": "Half-open boundary touch at 13:00 against the 11:00-13:00 abort"
+    },
+    {
+      "slot_id": "LF-OTHER-04",
+      "tunnel_unit": "FL-18-SLT",
+      "balance_id": "BAL-6C-204",
+      "start_utc": "2026-05-10T10:30:00Z",
+      "end_utc": "2026-05-10T11:30:00Z",
+      "note": "Still isolated by the independent BAL-6C-204 drift fault"
+    },
+    {
+      "slot_id": "LF-OTHER-05",
+      "tunnel_unit": "FL-18-SLT",
+      "balance_id": "BAL-6C-204",
+      "start_utc": "2026-05-10T13:00:00Z",
+      "end_utc": "2026-05-10T15:00:00Z",
+      "note": "Outside the BAL-6C-204 fault window"
+    }
+  ],
+  "expected": {
+    "restored_slot_ids": ["LF-SWAP-02"],
+    "continued_isolation_ids": ["LF-NEIGH-01", "LF-OTHER-04"],
+    "newly_isolated_slot_ids": [],
+    "whole_segment_frozen": false,
+    "versionless_late_epoch": "abort-ABT-LF-LATE-101"
+  }
+}

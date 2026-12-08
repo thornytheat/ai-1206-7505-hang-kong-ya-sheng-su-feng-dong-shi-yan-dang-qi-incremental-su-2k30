@@ -20,6 +20,8 @@ ROUTE_INVENTORY: list[dict[str, str]] = [
     {"method": "GET", "path": "/api/journal", "summary": "SHA-256 hash-chained publish/rollback journal"},
     {"method": "POST", "path": "/api/deltas/ingest", "summary": "Ingest incremental blowdown slot deltas and publish epoch"},
     {"method": "POST", "path": "/api/balance/abort", "summary": "Apply strain-gauge balance fault abort tombstones"},
+    {"method": "POST", "path": "/api/balance/late-fault", "summary": "Adjudicate a late-arriving balance fault: restore safe windows, keep continuing isolations"},
+    {"method": "POST", "path": "/api/balance/adjudicate", "summary": "Balance-aware adjudication of recoverable slots vs. continuing isolation"},
     {"method": "POST", "path": "/api/slots/search", "summary": "Multi-signal RRF blowdown slot search with OOD gate"},
     {"method": "POST", "path": "/api/epoch/switch", "summary": "Optimistic version-locked epoch switch"},
     {"method": "POST", "path": "/api/epoch/rollback", "summary": "Atomic rollback to a recorded epoch snapshot"},
@@ -145,8 +147,24 @@ class WindTunnelRequestHandler(BaseHTTPRequestHandler):
                     if "abort_id" not in body or "balance_id" not in body:
                         raise ValueError("'abort_id' and 'balance_id' are required")
                     exp_ver = body.get("expected_version")
-                    res = self.pipeline.apply_balance_abort(
-                        abort_payload=body,
+                    res = self.pipeline.handle_balance_fault_record(
+                        fault_payload=body,
+                        expected_version=int(exp_ver) if exp_ver is not None else None,
+                    )
+                    status = (
+                        HTTPStatus.OK
+                        if res["epoch_outcome"]["accepted"]
+                        else HTTPStatus.CONFLICT
+                    )
+                    self._send_json(status, res)
+                    return
+
+                if path in {"/api/balance/late-fault", "/api/balance/adjudicate"}:
+                    if "abort_id" not in body or "balance_id" not in body:
+                        raise ValueError("'abort_id' and 'balance_id' are required")
+                    exp_ver = body.get("expected_version")
+                    res = self.pipeline.adjudicate_late_balance_fault(
+                        fault_payload=body,
                         expected_version=int(exp_ver) if exp_ver is not None else None,
                     )
                     status = (

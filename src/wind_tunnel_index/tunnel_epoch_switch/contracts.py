@@ -73,6 +73,10 @@ class EpochSwitchOutcome:
     error_code: str
     degraded_wal_fallback: bool = False
     wal_degraded_reason: str = ""
+    # Coordinated balance-tombstone rollback receipt attached by the pipeline entry point.
+    balance_rollback: dict[str, Any] | None = None
+    # True when a version/epoch rejection left the previous abort isolation state untouched.
+    tombstone_state_preserved: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -82,6 +86,8 @@ class EpochSwitchOutcome:
             "error_code": self.error_code,
             "degraded_wal_fallback": self.degraded_wal_fallback,
             "wal_degraded_reason": self.wal_degraded_reason,
+            "balance_rollback": self.balance_rollback,
+            "tombstone_state_preserved": self.tombstone_state_preserved,
         }
 
 
